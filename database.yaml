@@ -1,0 +1,15 @@
+- name: install mysql-server
+  hosts: mysql.kkdevops.online
+  become: yes
+  tasks:
+  - name: install mysql-server
+    ansible.builtin.package:
+      name: mysql-server
+      state: present
+
+  - name: enable mysql-server
+    ansible.builtin.service:
+      name: mysqld
+      enable: yes
+      
+          
