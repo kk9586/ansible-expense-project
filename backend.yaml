@@ -47,7 +47,7 @@
       dest: /etc/systemd/system/backend.service
 
   - name: import mysql data
-    ansible.mysql.mysql_db:
+    community.mysql.mysql_db:
      login_user: root
      login_password: "{{ set_root_password }}"
      login_host: "{{ login_host }}"
