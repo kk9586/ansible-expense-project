@@ -9,7 +9,7 @@
   - name: install required library packages
     ansible.builtin.pip:
       name: 
-      -  PyMySQL
+      - PyMySQL
       state: present
 
   - name: install mysql-server
@@ -29,6 +29,7 @@
       login_password: "{{set_root_password}}"
       login_host: "{{login_host}}"
     register: mysql_info  
+    ignore_errors: true
 
   - name: print the mysql information
     ansible.builtin.debug:
