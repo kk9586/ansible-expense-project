@@ -1,6 +1,9 @@
 - name: configure backend server
   hosts: backend
   become: yes
+  vars:
+    set_root_password: "ExpenseAPP@1"
+    login_host: "mysql.kkdevops.online"
   tasks:
   - name: disable default nodejs
     ansible.builtin.command: dnf module disable nodejs -y
@@ -16,5 +19,44 @@
   - name: create Expense user 
     ansible.builtin.user:
       name: expense 
+
+  - name: create directory
+    ansible.builtin.file:
+      path: /app
+      state: directory 
+
+  - name: download the backend code
+    ansible.builtin.get_url:
+      url: https://expense-builds.s3.us-east-1.amazonaws.com/expense-backend-v2.zip
+      dest: /tmp/backend.zip
+
+  - name: extract the downloaded application file
+    ansible.builtin.unarchive:
+      src: /tmp/backend.zip
+      dest: /app
+      remote_src: yes  
+
+  - name: install required dependencies
+    ansible.builtin.command: npm install
+      args:
+      chdir: /app
+
+  - name: copy backend service
+    ansible.builtin.copy:
+      src: backend.service
+      dest: /etc/systemd/system/backend.service
+
+  - name: import mysql data
+    ansible.mysql.mysql_db:
+      login_user: root
+      login_password: "{{set_root_password}}"
+      login_host: "{{login_host}}"
+      state: dump
+      name: all          #if we provide state:dump/import we have to give name:all it is mandatory
+      target: /app/schema/backend.sql    
+
+
+
+
 
       
