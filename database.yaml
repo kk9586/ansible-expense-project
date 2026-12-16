@@ -2,8 +2,8 @@
   hosts: mysql.kkdevops.online
   become: yes
   vars:
-    set_root_password= "ExpenseAPP@1"
-    login_host= "mysql.kkdevops.online"
+    set_root_password: "ExpenseAPP@1"
+    login_host: "mysql.kkdevops.online"
   tasks:
   - name: install mysql-server
     ansible.builtin.package:
