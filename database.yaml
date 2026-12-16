@@ -5,6 +5,13 @@
     set_root_password: "ExpenseAPP@1"
     login_host: "mysql.kkdevops.online"
   tasks:
+
+  - name: install required library packages
+    ansible.builtin.pip:
+      name: 
+      -  PyMySQL
+      state: present
+
   - name: install mysql-server
     ansible.builtin.package:
       name: mysql-server
@@ -26,5 +33,6 @@
   - name: print the mysql information
     ansible.builtin.debug:
       msg: "{{mysql_info}}"  
+
 
 
