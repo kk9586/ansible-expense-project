@@ -62,7 +62,19 @@
      login_host: "{{ login_host }}"
      state: import
      name: all          #if we provide state:dump/import we have to give name:all it is mandatory
-     target: /app/schema/backend.sql    
+     target: /app/schema/backend.sql  
+
+  - name: start daemon service 
+    ansible.builtin.systemd_service:
+     daemon_reload: true
+     state: restarted
+     name: backend
+
+  - name: start the backend service
+    ansible.builtin.service:
+     name: backend
+     state: started
+     enabled: yes        
 
 
 
