@@ -48,12 +48,12 @@
 
   - name: import mysql data
     ansible.mysql.mysql_db:
-      login_user: root
-      login_password: "{{set_root_password}}"
-      login_host: "{{login_host}}"
-      state: import
-      name: all          #if we provide state:dump/import we have to give name:all it is mandatory
-      target: /app/schema/backend.sql    
+     login_user: root
+     login_password: "{{set_root_password}}"
+     login_host: "{{login_host}}"
+     state: import
+     name: all          #if we provide state:dump/import we have to give name:all it is mandatory
+     target: /app/schema/backend.sql    
 
 
 
