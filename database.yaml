@@ -33,7 +33,15 @@
 
   - name: print the mysql information
     ansible.builtin.debug:
-      msg: "{{mysql_info}}"  
+      msg: "{{mysql_info}}" 
+
+  - name: set root password
+    ansible.builtin.command: mysql_secure_installation --set-root-pass {{set_root_password}}
+    when: mysql_info.failed is true
+
+        
+
+         
 
 
 
