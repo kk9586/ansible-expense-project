@@ -1,6 +1,9 @@
 - name: install mysql-server
   hosts: mysql.kkdevops.online
   become: yes
+  vars:
+    set_root_password= "ExpenseAPP@1"
+    login_host: mysql.kkdevops.online
   tasks:
   - name: install mysql-server
     ansible.builtin.package:
@@ -9,7 +12,20 @@
 
   - name: start mysql-server
     ansible.builtin.service:
-      name: mysqld
+      name: mysqldcheck
       state: started
       enabled: yes
+
+
+  - name: check root password set or not
+    ansible.mysql.mysql_info:
+      login_user: root
+      login_password: "{{set_root_password}}"
+      login_host: "{{login_host}}"
+    register: mysql_info  
+
+  - name: print the mysql information
+    ansible.builtin.debug:
+      msg: "{{mysql_info}}"  
+
 
