@@ -3,7 +3,7 @@
   become: yes
   vars:
     set_root_password= "ExpenseAPP@1"
-    login_host: mysql.kkdevops.online
+    login_host= "mysql.kkdevops.online"
   tasks:
   - name: install mysql-server
     ansible.builtin.package:
