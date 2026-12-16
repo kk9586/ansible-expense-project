@@ -4,7 +4,13 @@
   vars:
     set_root_password: "ExpenseAPP@1"
     login_host: "mysql.kkdevops.online"
+    
   tasks:
+  - name: install required library packages
+    ansible.builtin.pip:
+      name: 
+      - PyMySQL
+
   - name: disable default nodejs
     ansible.builtin.command: dnf module disable nodejs -y
 
