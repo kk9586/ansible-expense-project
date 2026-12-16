@@ -1,0 +1,52 @@
+- name: create ec2-instances and r53 records
+  hosts: local
+  connection: local
+  vars:
+    subnet_id: subnet-0f9bdb08bbc96a876
+    sg_group: sg-0bd03c96ea3d7be8b
+    ami_id: ami-0055977a6e828a4f4
+    zone_name: kkdevops.online
+    instances:
+     - mysql
+     - backend
+     - frontend
+  tasks:
+  - name: create ec2-instances
+    amazon.aws.ec2_instance:
+      name: "{{item}}"
+      region: "us-east-1"
+      vpc_subnet_id: "{{subnet_id}}"
+      instance_type: "t3.micro"
+      security_group: "{{sg_group}}"
+      image_id: "{{ami_id}}"
+    loop: "{{instances}}"
+    register: ec2_instances 
+
+  - name: print the information of ec2-instances
+    ansible.builtin.debug:
+      msg: "{{ec2_instances}}"
+
+  - name: create route53 records for private IP address
+    amazon.aws.route53: 
+      state: present
+      zone: "{{zone_name}}"
+      record: "{{item.item}}.{{zone_name}}"
+      type: A
+      ttl: 1
+      value: "{{item.instances[0].private_ip_address}}"
+      wait: true
+      overwrite: true
+    loop: "{{ec2_instances.results}}"
+
+  - name: create route53 record for public ip address
+    amazon.aws.route53: 
+      state: present
+      zone: "{{zone_name}}"
+      record: "{{zone_name}}"
+      type: A
+      ttl: 1
+      value: "{{item.instances[0].public_ip_address}}"
+      wait: true
+      overwrite: true
+    loop: "{{ec2_instances.results}}"
+    when: item.item == "frontend"
