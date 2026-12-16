@@ -50,6 +50,19 @@
     args:
       chdir: /app
 
+  - name: allow public key retrieval in TransactionService.js
+      ansible.builtin.replace:
+        path: /app/TransactionService.js
+        regexp: '(database:\s*process\.env\.DB_DATABASE\s*\|\|\s*dbcreds\.DB_DATABASE)'
+        replace: '\1,\n    allowPublicKeyRetrieval: true'
+
+  - name: add error handler for MySQL connection
+      ansible.builtin.lineinfile:
+        path: /app/TransactionService.js
+        insertafter: '^\}\);\s*$'
+        line: "con.on('error', (err) => { console.error('MySQL connection error:', err.message); });"
+        firstmatch: yes          
+
   - name: copy backend service
     ansible.builtin.copy:
       src: backend.service
