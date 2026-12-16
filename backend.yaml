@@ -51,7 +51,7 @@
       login_user: root
       login_password: "{{set_root_password}}"
       login_host: "{{login_host}}"
-      state: dump
+      state: import
       name: all          #if we provide state:dump/import we have to give name:all it is mandatory
       target: /app/schema/backend.sql    
 
