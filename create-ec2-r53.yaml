@@ -13,7 +13,9 @@
   tasks:
   - name: install required library packages
     ansible.builtin.pip:
-      name: boto3 botocore
+      name: 
+      - boto3 
+      - botocore
       state: present
 
   - name: create ec2-instances
